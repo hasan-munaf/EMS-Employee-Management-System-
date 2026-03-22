@@ -1,0 +1,13 @@
+@import "tailwindcss";
+body{
+  /* background: black; */
+  margin: 0px;
+  padding:0px;
+  width: 100%;
+  height:100%;
+  background-color: #1c1c1c;
+}
+#Taskcard::-webkit-scrollbar{ 
+  /* this is used to remove the scrollbar which is being dispalyed on the screen without affecting the scrolling functionality */
+display: none;
+}
