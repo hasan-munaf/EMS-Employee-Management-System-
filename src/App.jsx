@@ -12,16 +12,21 @@ const App = () => {
   console.log(Authdata?.employee);
 
   useEffect(() => {
-   
     if (Authdata) {
-      const loggedInUser=localStorage.getItem("loggedInUser")
-      if (loggedInUser) {
+      const loggedInUserString = localStorage.getItem("loggedInUser")
+      if (loggedInUserString) {
+        // 1. Parse the string back into an object
+        const loggedInUser = JSON.parse(loggedInUserString) 
         setUser(loggedInUser.role)
+        
+        // Restore employee data on refresh
+        if (loggedInUser.role === 'employee' && loggedInUser.data) {
+          setloggedInUserData(loggedInUser.data)
+        }
       }
     }
+  }, [Authdata]);
   
-
-  },[Authdata]);
   
 
 
@@ -30,15 +35,15 @@ const App = () => {
 
   const handleLogin = (email, password) => {
     if (email === 'admin@me.com' && password === '123') {
-      setUser({role:'admin'});
+      setUser('admin');
       localStorage.setItem('loggedInUser',JSON.stringify({role:'admin'})) // what it does is that in localstorage in userlogin admin credentials are reflected.
       // console.log('This is admin'); 
     } else if (Authdata)  {
-      const employee = Authdata.employee.find((e)=>email==e.email && e,password==password)
+      const employee = Authdata.employee.find((e)=>email===e.email && e.password===password)
       if (employee) {
         setUser('employee');
-        setloggedInUserData('employee')
-        localStorage.setItem('loggedInUser',JSON.stringify({role:'employee'})) //here employee is reflected in userlogin.
+        setloggedInUserData(employee)
+        localStorage.setItem('loggedInUser', JSON.stringify({ role: 'employee', data: employee })) //here employee is reflected in userlogin.
       }
       
       // console.log('this is user');
